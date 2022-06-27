@@ -1,0 +1,7 @@
+{
+  "name": "silvacuore",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
