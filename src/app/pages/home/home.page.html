@@ -4,7 +4,7 @@
      
     <ion-buttons slot="start">
       <ion-menu-button autoHide="false"></ion-menu-button>
-      <ion-icon src="./../../../assets/silvacuore_small.svg" size="large"></ion-icon>
+      <ion-icon src="document-text-outline" size="large"></ion-icon>
     </ion-buttons>
     <ion-title>
       SilvaCuore
@@ -35,12 +35,11 @@
     >
       SEGNALA 
       <ion-icon name="arrow-forward-outline"></ion-icon>
-      <!--ion-icon src="./../../../assets/icon/forest-svgrepo-com.svg"  size="large"></ion-icon-->
     </ion-fab-button>
   </ion-fab>
   <app-ol-map
       class="map"
-      [center]="[12.5,42]"
+      [center]="[20,41.06]"
       [zoom]="5.5"
       (mapReady)="onMapReady($event)"
       #app_ol_map
