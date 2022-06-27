@@ -1,5 +1,5 @@
 <ion-header [translucent]="true">
-  <ion-toolbar color="light">
+  <ion-toolbar color="secondary">
     <ion-title>
       Login
     </ion-title>
@@ -7,7 +7,7 @@
     <!-- Side menu button https://www.positronx.io/add-dynamic-side-menu-in-ionic-with-active-class/ -->
     <ion-buttons slot="start">
       <ion-menu-button autoHide="false"></ion-menu-button>
-      <ion-icon src="./../../../assets/silvacuore_small.svg" size="large"></ion-icon>
+      <ion-icon name="ellipse-outline" size="large" color="primary"></ion-icon>
     </ion-buttons>
 
  
@@ -50,7 +50,7 @@
       
                 <ion-button type="submit" (click)="emailLogin(email, password)" >Accedi</ion-button>
           
-                <ion-button (click)="registration()" fill="outline">Registrati con e-mail</ion-button>      
+                <ion-button (click)="registration()" fill="outline" color="secondary">Registrati con e-mail</ion-button>      
               </form>
             </ion-card-content>
           </ion-card>

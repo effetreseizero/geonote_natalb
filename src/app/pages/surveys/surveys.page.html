@@ -1,11 +1,11 @@
 <ion-header>
-  <ion-toolbar color="primary">
+  <ion-toolbar color="secondary">
     <!-- Side menu button -->
     <ion-buttons slot="start">
       <ion-menu-button autoHide="false" color="light"></ion-menu-button>
-      <ion-icon src="./../../../assets/silvacuore_small_white.svg" size="large"></ion-icon>
+      <ion-icon  name="ellipse-outline" size="large" color="primary"></ion-icon>
     </ion-buttons>
-    <ion-title color="light">Segnalazioni</ion-title>
+    <ion-title color="light">Lista GeoNote</ion-title>
 
     
   </ion-toolbar>
@@ -14,7 +14,7 @@
 <ion-content [fullscreen]="true" class="ion-padding background">
   <ion-grid fixed>
     
-  <ion-button expand="block" (click)="createSurvey()" color = "danger" shape="round">Invia una segnalazione</ion-button>
+  <ion-button expand="block" (click)="createSurvey()" color = "primary" shape="round">Crea una GeoNota</ion-button>
 
   <!-- https://forum.ionicframework.com/t/ion-items-not-transparent-ionic-4/153287/2 -->
   <ion-list class="bg-transparent">
@@ -22,7 +22,7 @@
       <h1>
       <ion-chip outline color="secondary">
         <ion-icon name="mail"></ion-icon>
-        <ion-label>{{sentSurveyList.length}} Segnalazioni inviate</ion-label>
+        <ion-label>{{sentSurveyList.length}} Geonote create</ion-label>
       </ion-chip>
       </h1>
     </ion-list-header>
@@ -44,9 +44,9 @@
   <ion-list class="bg-transparent">
     <ion-list-header>
       <h1>
-        <ion-chip outline color="primary">
+        <ion-chip outline color="warning">
           <ion-icon name="checkbox-outline"></ion-icon>
-          <ion-label>{{reviewSurveyList.length}} Segnalazioni in revisione</ion-label>
+          <ion-label>{{reviewSurveyList.length}} Geonote in revisione</ion-label>
         </ion-chip>
         </h1>
     </ion-list-header>
@@ -65,9 +65,9 @@
   <ion-list class="bg-transparent">
     <ion-list-header>
       <h1>
-        <ion-chip outline color="warning">
+        <ion-chip outline color="primary">
           <ion-icon name="star"></ion-icon>
-          <ion-label>{{publicSurveyList.length}} Segnalazioni pubblicate</ion-label>
+          <ion-label>{{publicSurveyList.length}} Geonote pubblicate</ion-label>
         </ion-chip>
         </h1>
     </ion-list-header>
@@ -88,7 +88,7 @@
       <h1>
         <ion-chip outline color="danger">
           <ion-icon name="library-outline"></ion-icon>
-          <ion-label>{{archiveSurveyList.length}} Segnalazioni archiviate</ion-label>
+          <ion-label>{{archiveSurveyList.length}} Geonote archiviate</ion-label>
         </ion-chip>
         </h1>
     </ion-list-header>

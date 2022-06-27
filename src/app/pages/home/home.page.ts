@@ -92,14 +92,14 @@ export class HomePage {
               },
               translucent: true
             });
-            await modal.present();
+            //await modal.present();
           }
         });
       }else{
         modal = await this.modalController.create({
           component: HomeHelperPage,
         });
-        await modal.present();
+        //await modal.present();
       }
     },0);
   }

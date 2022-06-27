@@ -24,7 +24,7 @@ export class MenuPage implements OnInit {
       path: '/menu/home'
     },
     {
-      name: 'Segnalazioni',
+      name: 'Geonote',
       path: '/menu/surveys'
     },
     {

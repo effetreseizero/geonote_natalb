@@ -1,21 +1,21 @@
 <ion-header [translucent]="true">
-  <ion-toolbar >
+  <ion-toolbar color="secondary" >
      <!-- Side menu button https://www.positronx.io/add-dynamic-side-menu-in-ionic-with-active-class/ -->
      
     <ion-buttons slot="start">
       <ion-menu-button autoHide="false"></ion-menu-button>
-      <ion-icon src="document-text-outline" size="large"></ion-icon>
+      <ion-icon name="ellipse-outline" size="large" color="primary"></ion-icon>
     </ion-buttons>
     <ion-title>
-      SilvaCuore
+      NaturAlbania
     </ion-title>
 
    
 
     <ion-buttons slot="secondary">
-      <ion-button *ngIf="!(user!=null)" (click)="logIn()" fill="outline" color="danger">Partecipa</ion-button>
-      <ion-item  *ngIf="(user!=null)">       
-        <ion-avatar (click)="userAccout()" >
+      <ion-button *ngIf="!(user!=null)" (click)="logIn()" fill="outline" color="primary">Sign In</ion-button>
+      <ion-item  *ngIf="(user!=null)" fill="solid"  color="secondary" >       
+        <ion-avatar (click)="userAccout()">
           <img [src]="user.photoURL">
         </ion-avatar>
       </ion-item>
@@ -33,14 +33,14 @@
       width: 120px;
     "
     >
-      SEGNALA 
+      GEONOTA 
       <ion-icon name="arrow-forward-outline"></ion-icon>
     </ion-fab-button>
   </ion-fab>
   <app-ol-map
       class="map"
-      [center]="[20,41.06]"
-      [zoom]="5.5"
+      [center]="[20,41.6]"
+      [zoom]="7"
       (mapReady)="onMapReady($event)"
       #app_ol_map
   >
