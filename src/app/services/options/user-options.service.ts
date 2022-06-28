@@ -24,7 +24,7 @@ export class UserOptionsService extends Store<CoreState> {
   {
       super(new CoreState());
       
-      this._prefix = 'treenoteapp';
+      this._prefix = 'natalb-geonote';
 
       // read initial values from storage
       this.ready$ = Promise.all([

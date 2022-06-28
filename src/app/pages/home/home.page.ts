@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 
 import { PopoverController, ToastController } from '@ionic/angular';
 
+
 import { SurveyPreviewPopoverComponent } from '../../components/survey-preview-popover/survey-preview-popover.component';
 import { HelperPopoverComponent } from '../../components/helper-popover/helper-popover.component';
 
@@ -52,13 +53,15 @@ export class HomePage {
   baseMap:String;
   user: User;
 
+  userSurveyList = [];
+
   constructor(
     private router: Router,
     private popoverController: PopoverController,
     public modalController: ModalController,
     public authService: AuthenticationService,
     private coreFacade: CoreFacade,
-    private surveyService: SurveysService,
+    private surveysService: SurveysService,
     private userOptionsService: UserOptionsService,
     private firestorage: AngularFireStorage,
     private toastController: ToastController
@@ -118,7 +121,7 @@ export class HomePage {
   }
 
   async surveyPreviewPopover(ev: any,survey) {
-    this.surveyService.read_surveys_document(survey.id).subscribe(async (survey)=>{
+    this.surveysService.read_surveys_document(survey.id).subscribe(async (survey)=>{
       const popover = await this.popoverController.create({
         component: SurveyPreviewPopoverComponent,
         event: ev,
@@ -147,7 +150,7 @@ export class HomePage {
   public onMapReady(event) {
     this.map = event;
 
-    this.addPublicSurveysToMap();
+    this.addPersonalSurveysToMap();
 
     /**
      * ad click cluster animation
@@ -182,6 +185,143 @@ export class HomePage {
     },500);
     
   }
+
+  public addPersonalSurveysToMap(): void{
+    var vector = null;
+
+    var textFill = new Fill({
+      color: '#fff',
+    });
+    var textStroke = new Stroke({
+      color: 'rgba(0, 0, 0, 0.6)',
+      width: 2,
+    });
+    
+    var iconStyle = new Style({
+      image: new Icon(/** @type {olx.style.IconOptions} */ ({
+        anchor: [0.5, 0],
+        scale: 0.5,
+        anchorOrigin: IconOrigin.BOTTOM_LEFT, 
+        anchorXUnits: IconAnchorUnits.FRACTION,
+        anchorYUnits: IconAnchorUnits.PIXELS,
+        opacity: 1,
+        src: '../../assets/icons/icon_pin_128x128.png'
+      }))
+    });
+
+    function styleFunction(feature, resolution) {
+      var style;
+      var size = feature.get('features').length;
+      if (size > 1) {
+        //https://krazydad.com/tutorials/makecolors.php
+        let frequency = .3;
+        let i = size%32
+        let red   = Math.sin(frequency*i + 0) * 127 + 128;
+        let green = Math.sin(frequency*i + 2) * 127 + 128;
+        let blue  = Math.sin(frequency*i + 4) * 127 + 128;
+        let fill = new Fill({
+          color: [red, green, blue, 0.5],
+        });
+        /*
+        if(size>=5&&size<10){
+          fill = new Fill({
+            color: [153, 255, , 0.6],
+          });
+        }
+        if(size>=10){
+          fill = new Fill({
+            color: [153, 0, 255 , 0.6],
+          });
+        }
+        */
+        style = new Style({
+          image: new Circle({
+            radius: size>10?50:size*10,
+            fill: fill,
+            stroke: textStroke,
+          }),
+          text: new TextStyle({
+            text: size.toString(),
+            fill: textFill,
+            stroke: textStroke,
+            scale:3
+          }),
+        });
+      } else {
+        style = iconStyle;
+        /*style = new Style({
+          image: new Circle({
+            radius: 10,
+            fill: new Fill({
+              color: '#AA0000'
+            }),
+            stroke: new Stroke({
+              color: '#fff',
+              width: 2
+            })
+          })
+        });*/
+      }
+      return style;
+    }
+
+    //var pathReference = this.firestorage.ref('public_surveys/public_surveys.geojson');
+
+    this.surveysService.read_user_surveys_collection().subscribe(data => {
+      this.userSurveyList = data.map(e => {
+        let survey = {};
+        //add id of syrvey
+        survey["id"]=e.payload.doc.id;
+        //add all other properties
+        for (let key of Object.keys(e.payload.doc.data())){
+          survey[key] = e.payload.doc.data()[key];
+        }
+
+        //https://stackoverflow.com/questions/2388115/get-locale-short-date-format-using-javascript/31663241
+        var date = new Date(survey["data_ora_osservazione"]);
+        var options = {
+            year: "numeric",
+            month: "2-digit",
+            day: "numeric",
+            hour: "numeric",
+            minute:"numeric"
+        };
+        
+        survey["short_date"] =  date.toLocaleDateString("it", options) //en is language option, you may specify..
+        return survey;
+      })
+      .sort(
+        (itemA, itemB) => {
+          return itemB["created_time"] - itemA["created_time"];
+        }
+      );
+      debugger;
+
+      var personalSurveysVectorSource = new VectorSource({
+      });
+      this.userSurveyList.forEach((f)=>{
+        personalSurveysVectorSource.addFeature(new Feature({
+            geometry: new Point(fromLonLat([f.longitudine, f.latitudine])),
+            id: f.id
+          })
+        );
+      });
+      
+      var clusterSource = new Cluster({
+        distance: 70,
+        source: personalSurveysVectorSource,
+      });
+  
+      vector = new VectorLayer({
+        source: clusterSource,
+        style: styleFunction
+      });
+  
+      this.map.addLayer(vector);
+    });
+
+  };
+
 
   public addPublicSurveysToMap(): void{
     var vector = null;

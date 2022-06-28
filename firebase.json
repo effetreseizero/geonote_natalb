@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "silvacuore",
+    "site": "natalb-geonote",
     "public": "www",
     "ignore": [
       "firebase.json",

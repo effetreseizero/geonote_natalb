@@ -23,7 +23,7 @@ export class CoreStore extends Store<CoreState> {
 
   constructor() {
     super(new CoreState());
-    this._prefix = 'treenote';
+    this._prefix = 'natalb-geonote';
 
     // read initial values from storage
     this.ready$ = Promise.all([
