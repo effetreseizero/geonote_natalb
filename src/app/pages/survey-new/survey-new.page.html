@@ -1,23 +1,23 @@
 <!-- https://www.joshmorony.com/advanced-forms-validation-in-ionic-2/-->
 <ion-header [translucent]="true">
-  <ion-toolbar color="primary">
+  <ion-toolbar color="secondary">
 
     <ion-buttons slot="start">
       <ion-button (click)="cancelEdit()">
-        <ion-icon size="large" name="close-circle-outline" color="light"></ion-icon>
+        <ion-icon size="large" name="close-circle-outline" color="primary"></ion-icon>
       </ion-button>
-      <ion-icon src="./../../../assets/silvacuore_small_white.svg" size="large" ></ion-icon>
+      <ion-icon name="ellipse-outline" size="large" color="secondary"></ion-icon>
     </ion-buttons>
 
-    <ion-title color="light">  
-      Nuova segnalazione
+    <ion-title color="primary">  
+      Nuova Geonota
     </ion-title>
 
    
 
     <ion-buttons slot="end">
       <ion-button (click)="showNewSurveyHelper()">
-        <ion-icon size="large" name="help-circle-outline" color="light"></ion-icon>
+        <ion-icon size="large" name="help-circle-outline" color="primary"></ion-icon>
       </ion-button>
     </ion-buttons>
 
@@ -38,11 +38,6 @@
 
           <ion-list>
             <ion-item-group>
-              <ion-item-divider>
-                <ion-label color="primary">
-                  <h2>Informazioni base</h2>
-                </ion-label>
-              </ion-item-divider>
               <ion-item
                 [class.invalid]="!surveyForm.controls.localita.valid && (surveyForm.controls.localita.dirty || submitAttempt)">
                 <ion-label type="text" position="floating">Località</ion-label>
@@ -58,44 +53,9 @@
               </ion-item>
 
               <ion-item
-                [class.invalid]="!surveyForm.controls.tipologia.valid && (surveyForm.controls.tipologia.dirty || submitAttempt)">
-                <ion-label type="text" position="floating">Tipologia</ion-label>
-                <ion-select formControlName="tipologia" okText="Ok" cancelText="Annulla">
-                  <ion-select-option value="010_gruppo">Gruppo di alberi</ion-select-option>
-                  <ion-select-option value="020_intero">Bosco intero </ion-select-option>
-                </ion-select>
-              </ion-item>
-
-              <ion-item
-                [class.invalid]="!surveyForm.controls.identificazione.valid && (surveyForm.controls.identificazione.dirty || submitAttempt)">
-                <ion-label type="text" position="floating">Identificazione</ion-label>
-                <ion-select formControlName="identificazione" okText="Ok" cancelText="Annulla">
-                  <ion-select-option value="010_conifera">Conifera</ion-select-option>
-                  <ion-select-option value="020_latifoglia">Latifoglia</ion-select-option>
-                  <ion-select-option value="030_misto">Misto</ion-select-option>
-                </ion-select>
-              </ion-item>
-
-              <ion-item
-                [class.invalid]="!surveyForm.controls.nome_comune.valid && (surveyForm.controls.nome_comune.dirty || submitAttempt)">
-                <ion-label type="text" position="floating">Nome specie comune</ion-label>
-                <ion-input formControlName="nome_comune"></ion-input>
-              </ion-item>
-
-              <ion-item
-                [class.invalid]="!surveyForm.controls.loc_problema.valid && (surveyForm.controls.loc_problema.dirty || submitAttempt)">
-                <ion-label type="text" position="floating">Localizzazione del problema</ion-label>
-                <ion-select formControlName="loc_problema" okText="Ok" cancelText="Annulla">
-                  <ion-select-option value="010_chioma">Chioma</ion-select-option>
-                  <ion-select-option value="020_fusto">Fusto</ion-select-option>
-                  <ion-select-option value="030_entrambi">Entrambi</ion-select-option>
-                </ion-select>
-              </ion-item>
-
-              <ion-item
                 [class.invalid]="!surveyForm.controls.commenti.valid && (surveyForm.controls.commenti.dirty || submitAttempt)">
-                <ion-label type="text" position="floating">Commenti</ion-label>
-                <ion-input formControlName="commenti"></ion-input>
+                <ion-label type="text" position="floating" >Nota</ion-label>
+                <ion-textarea placeholder="Inserisci la tua annotazione..." formControlName="commenti" autoGrow="true"rows=4 ></ion-textarea>
               </ion-item>
             </ion-item-group>
           </ion-list>
@@ -104,7 +64,7 @@
     </ion-slide>
 
     <!--avanzate slide-->
-    <ion-slide>
+    <!--ion-slide>
       <ion-grid fixed>
         <form [formGroup]="surveyForm" (ngSubmit)="saveSurvey()">
         <ion-list>
@@ -233,7 +193,7 @@
         </ion-col>
       </ion-row>
       </ion-grid>
-    </ion-slide>
+    </ion-slide-->
     <!--photo slide-->
 
     <ion-slide>
@@ -242,7 +202,7 @@
         <ion-row>
           <ion-col size=12>
             <ion-card>
-              <h3 *ngIf="photos.length==0">Puoi aggiungere fino a tre foto</h3>
+              <h3 *ngIf="photos.length==0">Puoi aggiungere fino a tre foto alla Geonota</h3>
             </ion-card>
           </ion-col>
         </ion-row>
@@ -260,18 +220,8 @@
           </ion-col>
         </ion-row>
         <ion-row>
-          
           <ion-col size=12>
-            <ion-button *ngIf="photos.length==0"  (click)="addPhotoToGallery()" color = "danger" shape="round"><ion-icon name="camera" size="large"></ion-icon><ion-label>Aggiungi una foto panoramica</ion-label></ion-button>
-            <ion-button *ngIf="photos.length==1"  (click)="addPhotoToGallery()" color = "danger" shape="round"><ion-icon name="camera" size="large"></ion-icon><ion-label>Aggiungi un dettaglio</ion-label></ion-button>
-            <ion-button *ngIf="photos.length==2"  (click)="addPhotoToGallery()" color = "danger" shape="round"><ion-icon name="camera" size="large"></ion-icon><ion-label>Aggiungi un ulteriore dettaglio</ion-label></ion-button>
-          </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size=12>
-            <ion-card>
-              <label>Si consiglia di inquadrare il fenomeno osservato facendo attenzione a non riprendere minorenni o altre persone, targhe di veicoli o altri dati sensibili. Per motivi legati alla privacy lo staff può comunque riservarsi di non pubblicare le foto relative alla segnalazione</label>
-            </ion-card>
+            <ion-button *ngIf="photos.length<3"  (click)="addPhotoToGallery()" color = "primary" shape="round"><ion-icon name="camera" color="secondary" size="large"></ion-icon><ion-label color="secondary">Aggiungi foto</ion-label></ion-button>
           </ion-col>
         </ion-row>
       </ion-grid>
@@ -282,7 +232,7 @@
 
     <ion-slide>
       <ion-fab horizontal="end" vertical="top" slot="fixed">
-        <ion-fab-button color="danger">
+        <ion-fab-button color="tertiary">
           <ion-icon name="pin-outline" (click)="getMapPosition()"></ion-icon>
         </ion-fab-button>
       </ion-fab>

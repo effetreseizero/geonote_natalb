@@ -22,6 +22,7 @@ import {OlMapComponentSurvey} from '../../components/ol-map-survey/ol-map-survey
   ],
   declarations: [
     SurveyNewPage,
-    OlMapComponentSurvey]
+    OlMapComponentSurvey
+  ]
 })
 export class SurveyNewPageModule {}

@@ -95,7 +95,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
   slideDisablePrevBtn = true;
   slideDisableNextBtn = false;
   slideSelected = 0;
-  slideNameArray = ["Passo 1: Dati","Passo 1: Avanzate","Passo 2: Foto","Passo 3: Mappa"];
+  slideNameArray = ["Nota","Foto","Posizione"];
   
 
   //https://www.pluralsight.com/guides/using-template-reference-variables-to-interact-with-nested-components
@@ -160,19 +160,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
     this.surveyForm = this.formBuilder.group({
       data_ora_osservazione: ['', [Validators.required]],
       localita: ['', [Validators.required]],
-      tipologia: ['', [Validators.required]],
-      identificazione: ['', [Validators.required]],      
-      nome_comune: ['',[]],
-      loc_problema: ['', [Validators.required]],
       commenti: ['', []],
-      avanzate: ['', []],
-      specie: ['', []],
-      nome_scientifico: ['',[]],
-      sintomo_0: ['', []],
-      sintomo_1: ['', []],
-      sintomo_2: ['', []],
-      diffusione_perc: ['', []],
-      alberi_morti: ['', []],
     });
 
     
@@ -241,7 +229,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
         
         this.avanzateActivated = false;
 
-        this.surveyForm.get("avanzate").setValue(false);
+        //this.surveyForm.get("avanzate").setValue(false);
         
         /*
         this.surveyForm.patchValue({
@@ -262,46 +250,6 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
           alberi_morti: "010_si",
         });
         */
-
-        this.surveyForm.get("avanzate").valueChanges.subscribe(async (checked)=>{
-          if(!checked){
-            const alert = await this.alertController.create({
-              header: 'Le informazioni avanzate saranno cancellate. Confermi?',
-              buttons: [
-                {
-                  text: 'Cancel',
-                  role: 'cancel',
-                  cssClass: 'secondary',
-                  handler: () => {
-                    this.surveyForm.patchValue({
-                      avanzate: true
-                    });
-                    this.avanzateActivated = true;
-                  }
-                },
-                {
-                  text: 'Ok',
-                  handler: () => {
-                    this.surveyForm.patchValue({
-                      specie: "",
-                      nome_scientifico: "",
-                      sintomo_0: "",
-                      sintomo_1: "",
-                      sintomo_2: "",
-                      diffusione_perc: "",
-                      alberi_morti: "", 
-                    });
-                    this.avanzateActivated = false;
-                  }
-                }
-              ]
-            });
-        
-            await alert.present();
-          } else {
-            this.avanzateActivated = true;
-          } 
-        });
         
       }
     });
@@ -321,7 +269,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
               translucent: true
             });
           
-          await popover.present();          
+          //await popover.present();          
       
         },500);
       }
@@ -333,7 +281,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
     const modal = await this.modalController.create({
       component: NewSurveyHelperPage,
     });
-    return await modal.present();
+    //return await modal.present();
   
   }
   
@@ -421,7 +369,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
                     color: 'secondary',
                     position: 'middle',
                     duration: 4000,
-                    message: 'Grazie per la segnalazione!<br>Sarà presa in carico dal nostro team al più presto.',
+                    message: 'GeoNota inserita.',
                   });
                   await toast.present().then(()=>{
                     this.preventBack = false;
@@ -464,7 +412,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
     const modal = await this.modalController.create({
       component: InfoListPage,
     });
-    return await modal.present();
+    //return await modal.present();
     
   }
 
@@ -687,7 +635,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
    */
 
   public onMapReady(event) {
-    console.log("Map Ready");
+    console.log("Map onMapReady");
     this.map = event;
     this.addSurveyPositionToMap();
     this.addGPSToMap();
