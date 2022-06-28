@@ -160,19 +160,7 @@ export class SurveyEditPage implements OnInit,CanComponentDeactivate {
     this.surveyForm = this.formBuilder.group({
       data_ora_osservazione: ['', [Validators.required]],
       localita: ['', [Validators.required]],
-      tipologia: ['', [Validators.required]],
-      identificazione: ['', [Validators.required]],      
-      nome_comune: ['',[]],
-      loc_problema: ['', [Validators.required]],
       commenti: ['', []],
-      avanzate: ['', []],
-      specie: ['', []],
-      nome_scientifico: ['',[]],
-      sintomo_0: ['', []],
-      sintomo_1: ['', []],
-      sintomo_2: ['', []],
-      diffusione_perc: ['', []],
-      alberi_morti: ['', []],
     });
 
     
@@ -209,7 +197,6 @@ export class SurveyEditPage implements OnInit,CanComponentDeactivate {
             this.surveyForm.disable();
           }
 
-          this.avanzateActivated = this.surveyForm.get("avanzate").value;
 
           this.photos = [];
           for (let i=0;i<3;i++){
@@ -239,70 +226,6 @@ export class SurveyEditPage implements OnInit,CanComponentDeactivate {
 
         this.surveyForm.get('data_ora_osservazione').patchValue(this.formatDate(new Date()));
         
-        this.avanzateActivated = false;
-
-        this.surveyForm.get("avanzate").setValue(false);
-        
-        /*
-        this.surveyForm.patchValue({
-          data_ora_osservazione: (new Date).toJSON(),
-          //DUMMY DATA
-          localita: "Trento",
-          tipologia: "010_gruppo",
-          identificazione: "010_conifera",      
-          nome_comune: "",
-          loc_problema: "010_chioma",
-          commenti: "",
-          specie: "010_pino",
-          nome_scientifico: "",
-          sintomo_0: "010_avvizzimento_fogliare",
-          sintomo_1: "010_avvizzimento_fogliare",
-          sintomo_2: "010_avvizzimento_fogliare",
-          diffusione_perc: "010_minore_20",
-          alberi_morti: "010_si",
-        });
-        */
-
-        this.surveyForm.get("avanzate").valueChanges.subscribe(async (checked)=>{
-          if(!checked){
-            const alert = await this.alertController.create({
-              header: 'Le informazioni avanzate saranno cancellate. Confermi?',
-              buttons: [
-                {
-                  text: 'Cancel',
-                  role: 'cancel',
-                  cssClass: 'secondary',
-                  handler: () => {
-                    this.surveyForm.patchValue({
-                      avanzate: true
-                    });
-                    this.avanzateActivated = true;
-                  }
-                },
-                {
-                  text: 'Ok',
-                  handler: () => {
-                    this.surveyForm.patchValue({
-                      specie: "",
-                      nome_scientifico: "",
-                      sintomo_0: "",
-                      sintomo_1: "",
-                      sintomo_2: "",
-                      diffusione_perc: "",
-                      alberi_morti: "", 
-                    });
-                    this.avanzateActivated = false;
-                  }
-                }
-              ]
-            });
-        
-            await alert.present();
-          } else {
-            this.avanzateActivated = true;
-          } 
-        });
-        
       }
     });
 
@@ -321,7 +244,7 @@ export class SurveyEditPage implements OnInit,CanComponentDeactivate {
               translucent: true
             });
           
-          await popover.present();          
+          //await popover.present();          
       
         },500);
       }
@@ -412,7 +335,7 @@ export class SurveyEditPage implements OnInit,CanComponentDeactivate {
                     color: 'secondary',
                     position: 'middle',
                     duration: 4000,
-                    message: 'Grazie per la segnalazione!<br>Sarà presa in carico dal nostro team al più presto.',
+                    message: 'Geonota salvata',
                   });
                   await toast.present().then(()=>{
                     this.preventBack = false;
@@ -610,7 +533,7 @@ export class SurveyEditPage implements OnInit,CanComponentDeactivate {
 
 
   /**
-   * GPS detail data toat
+   * GPS detail data toast
    */
 
   async presentToastWithOptions() {
@@ -705,7 +628,7 @@ export class SurveyEditPage implements OnInit,CanComponentDeactivate {
         anchorXUnits: IconAnchorUnits.FRACTION,
         anchorYUnits: IconAnchorUnits.PIXELS,
         opacity: 1,
-        src: 'https://image.flaticon.com/icons/png/128/149/149059.png'
+        src: '../../assets/icons/icon_pin_128x128.png'
       }))
     });
 

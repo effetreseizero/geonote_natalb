@@ -4,7 +4,7 @@
 
     <ion-buttons slot="start">
       <ion-button (click)="cancelEdit()">
-        <ion-icon size="large" name="close-circle-outline" color="primary"></ion-icon>
+        <ion-icon size="large" name="close-circle-outline" color="danger"></ion-icon>
       </ion-button>
       <ion-icon name="ellipse-outline" size="large" color="secondary"></ion-icon>
     </ion-buttons>
@@ -16,9 +16,10 @@
    
 
     <ion-buttons slot="end">
-      <ion-button (click)="showNewSurveyHelper()">
+      <!--ion-button (click)="showNewSurveyHelper()">
         <ion-icon size="large" name="help-circle-outline" color="primary"></ion-icon>
-      </ion-button>
+      </ion-button-->
+      <ion-button (click)="saveSurvey()" fill="outline" color="primary">Salva</ion-button>
     </ion-buttons>
 
   </ion-toolbar>
@@ -262,6 +263,20 @@
 
 <ion-footer>
   <ion-toolbar>
+    <ion-segment [(ngModel)]="segmentSelected" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="0">
+        <ion-label>Dati</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="1">
+        <ion-label>Foto</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="2">
+        <ion-label>Mappa</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+  <!--ion-toolbar>
+    
     
     <ion-buttons slot="start">
       <ion-button *ngIf="!slideDisablePrevBtn" (click)="surveySlider.slidePrev()" >
@@ -275,7 +290,6 @@
       <ion-button *ngIf="!slideDisableNextBtn" (click)="surveySlider.slideNext()" >
         <ion-icon size="large" name="chevron-forward-circle-outline"></ion-icon>
       </ion-button>
-      <ion-button *ngIf="slideDisableNextBtn" (click)="saveSurvey()" fill="outline" color="danger">Invia</ion-button>
     </ion-buttons>
-  </ion-toolbar>
+  </ion-toolbar-->
 </ion-footer>

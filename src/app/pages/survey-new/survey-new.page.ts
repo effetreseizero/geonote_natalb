@@ -91,6 +91,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
     //with autoHeigth Openlayers Map is not correctly resized, even if map.autoSize() is called onSlideChanged
     //autoHeight: true
   };
+  segmentSelected = 0;
 
   slideDisablePrevBtn = true;
   slideDisableNextBtn = false;
@@ -425,6 +426,20 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
   //https://gist.github.com/mdorchain/90ee6a0b391b6c51b2e27c2b000f9bdd
  
 
+  async segmentChanged($event){
+    
+    this.surveySlider.slideTo(this.segmentSelected);
+    this.surveySlider.getSwiper().then((swiper)=>{
+      swiper.updateAutoHeight(0);
+    });
+
+    
+  }
+  async slideChanged($event) {
+    this.segmentSelected = await this.surveySlider.getActiveIndex();
+  }
+
+
   async slideChange($event) {
     let prom1 = this.surveySlider.isBeginning();
     let prom2 = this.surveySlider.isEnd();
@@ -665,7 +680,7 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
         anchorXUnits: IconAnchorUnits.FRACTION,
         anchorYUnits: IconAnchorUnits.PIXELS,
         opacity: 1,
-        src: 'https://image.flaticon.com/icons/png/128/149/149059.png'
+        src: '../../assets/icons/icon_pin_128x128.png'
       }))
     });
 
