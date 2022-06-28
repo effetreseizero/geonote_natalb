@@ -363,7 +363,6 @@ export class SurveyNewPage implements OnInit,CanComponentDeactivate {
               });
               await loading.present();
               if(this.surveyId=="0"){
-                debugger;
                 this.surveysService.create_surveys_document(this.surveyForm.value,this.photos).then(async()=>{
                   loading.dismiss();
                   const toast = await this.toastController.create({

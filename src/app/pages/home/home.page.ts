@@ -295,7 +295,6 @@ export class HomePage {
           return itemB["created_time"] - itemA["created_time"];
         }
       );
-      debugger;
 
       var personalSurveysVectorSource = new VectorSource({
       });
