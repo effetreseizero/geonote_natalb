@@ -76,7 +76,7 @@ export class PublicSurveysStore extends Store<CoreState> {
 
   async addPublicSurvey(surveyId){
     this.surveysService.read_surveys_document(surveyId).subscribe((data)=>{
-
+      console.log(data.data());
       //https://stackoverflow.com/questions/2388115/get-locale-short-date-format-using-javascript/31663241
       var date = new Date(data.data()["data_ora_osservazione"]);
       var options = {
@@ -94,8 +94,12 @@ export class PublicSurveysStore extends Store<CoreState> {
         "type": "Feature",
         "properties": { 
           "id": data.id,
-          "localita": data.data()["localita"],
+          "place": data.data()["localita"],
           "short_date": short_date,
+          "note": data.data()["commenti"],
+          "photo1": data.data()["photo_0_imageurl"],
+          "photo2": data.data()["photo_1_imageurl"],
+          "photo3": data.data()["photo_2_imageurl"],
         },
         "geometry": {
           "type": "Point", 
